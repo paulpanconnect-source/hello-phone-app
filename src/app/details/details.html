@@ -24,13 +24,18 @@
   <form class="form" (submit)="submit($event)">
     <label class="field">
       First name
-      <input
-        type="text"
-        name="firstName"
-        autocomplete="off"
-        [value]="firstName()"
-        (input)="update('firstName', $any($event.target).value)"
-      />
+      <span class="name-anchor">
+        <input
+          type="text"
+          name="firstName"
+          autocomplete="off"
+          [value]="firstName()"
+          (input)="update('firstName', $any($event.target).value)"
+        />
+        @if (onFile('firstName'); as recorded) {
+          <span class="name-callout">On file: {{ recorded }}</span>
+        }
+      </span>
       @if (submitted() && errors().firstName) {
         <span class="error">{{ errors().firstName }}</span>
       }
@@ -38,21 +43,22 @@
 
     <label class="field">
       Last name
-      <input
-        type="text"
-        name="lastName"
-        autocomplete="off"
-        [value]="lastName()"
-        (input)="update('lastName', $any($event.target).value)"
-      />
+      <span class="name-anchor">
+        <input
+          type="text"
+          name="lastName"
+          autocomplete="off"
+          [value]="lastName()"
+          (input)="update('lastName', $any($event.target).value)"
+        />
+        @if (onFile('lastName'); as recorded) {
+          <span class="name-callout">On file: {{ recorded }}</span>
+        }
+      </span>
       @if (submitted() && errors().lastName) {
         <span class="error">{{ errors().lastName }}</span>
       }
     </label>
-
-    @if (nameOnRecord()) {
-      <p class="name-hint">Our system found your name is {{ nameOnRecord() }}.</p>
-    }
 
     <label class="field">
       Email address

@@ -28,12 +28,19 @@ export class Details {
     return this.checkIn.lookup()?.status === 'partial';
   }
 
-  protected nameOnRecord(): string {
+  protected onFile(field: 'firstName' | 'lastName'): string {
     const lookup = this.checkIn.lookup();
     if (lookup?.status !== 'partial') {
       return '';
     }
-    return `${lookup.firstNameOnRecord} ${lookup.lastNameOnRecord}`.trim();
+    const recorded = (
+      field === 'firstName' ? lookup.firstNameOnRecord : lookup.lastNameOnRecord
+    ).trim();
+    const typed = this[field]().trim();
+    if (!recorded || typed.toLowerCase() === recorded.toLowerCase()) {
+      return '';
+    }
+    return recorded;
   }
 
   protected helpText(): string {

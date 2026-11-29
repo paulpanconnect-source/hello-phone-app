@@ -133,7 +133,9 @@ describe('Code', () => {
     expect(mobile.disabled).toBe(true);
     expect(email.disabled).toBe(true);
     expect(firstName.disabled).toBe(false);
-    expect(form.textContent).toContain('Our system found your name is Pat Lee.');
+    expect(form.textContent).toContain('On file: Pat');
+    expect(form.textContent).toContain('On file: Lee');
+    expect(form.textContent).not.toContain('Our system found your name is');
   });
 
   it('should open the welcome bonus when no profile is found', async () => {

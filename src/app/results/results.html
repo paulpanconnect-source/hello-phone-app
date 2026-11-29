@@ -14,14 +14,78 @@
     <article
       class="offer vehicle"
       [class.selected]="showroom.selectedId() === listing.id"
-      role="button"
       tabindex="0"
       [attr.aria-pressed]="showroom.selectedId() === listing.id"
-      (click)="select(listing)"
-      (keydown.enter)="select(listing)"
-      (keydown.space)="$event.preventDefault(); select(listing)"
+      [attr.role]="showroom.selectedId() === listing.id ? 'group' : 'button'"
+      (click)="select(listing, $event)"
+      (keydown.enter)="select(listing, $event)"
+      (keydown.space)="onSpace($event, listing)"
+      (keydown.arrowleft)="nudge($event, listing, 1)"
+      (keydown.arrowright)="nudge($event, listing, -1)"
     >
-      <img [src]="listing.image" [alt]="listing.year + ' ' + listing.brand + ' ' + listing.model" />
+      @if (showroom.selectedId() === listing.id) {
+        <div
+          class="vehicle-stage"
+          (pointerdown)="onPointerDown($event)"
+          (pointermove)="onPointerMove($event)"
+          (pointerup)="onPointerUp($event)"
+          (pointercancel)="onPointerCancel($event)"
+        >
+          <div
+            class="vehicle-track"
+            [class.dragging]="dragging()"
+            [style.transform]="trackTransform()"
+          >
+            <div class="vehicle-pane" [attr.aria-hidden]="panel() === 0 ? null : true">
+              <img
+                [src]="listing.image"
+                [alt]="listing.year + ' ' + listing.brand + ' ' + listing.model"
+                draggable="false"
+              />
+            </div>
+            <div class="vehicle-pane vehicle-facts" [attr.aria-hidden]="panel() === 1 ? null : true">
+              @for (row of detailRows(listing); track row.label) {
+                <p class="split-line">
+                  <span>{{ row.label }}</span>
+                  <span>{{ row.value }}</span>
+                </p>
+              }
+            </div>
+            <div
+              class="vehicle-pane vehicle-incentives"
+              [attr.aria-hidden]="panel() === 2 ? null : true"
+            >
+              <p class="split-line">
+                <span>Price incentive</span>
+                <span>$1,500</span>
+              </p>
+              <p class="split-line">
+                <span>Cash coupon</span>
+                <span>$500</span>
+              </p>
+              <p class="split-line">
+                <span>GM rewards</span>
+                <span>1,500 points</span>
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="vehicle-dots" role="tablist" aria-label="Vehicle views">
+          @for (dot of panels; track dot.index) {
+            <button
+              type="button"
+              [attr.aria-label]="dot.label"
+              [attr.aria-current]="panel() === dot.index ? 'true' : null"
+              (click)="showPanel($event, dot.index)"
+            ></button>
+          }
+        </div>
+      } @else {
+        <img
+          [src]="listing.image"
+          [alt]="listing.year + ' ' + listing.brand + ' ' + listing.model"
+        />
+      }
       <div class="vehicle-copy">
         <h2>{{ listing.year }} {{ listing.model }} {{ listing.trim }}</h2>
         <p>

@@ -38,6 +38,37 @@ describe('Details', () => {
     expect(firstName.value).toBe('');
   });
 
+  it('should point at each name that still differs from the record', () => {
+    const checkIn = TestBed.inject(CheckInService);
+    checkIn.lookup.set({
+      status: 'partial',
+      firstNameOnRecord: 'Pat',
+      lastNameOnRecord: 'Lee',
+    });
+    checkIn.draft.set({
+      firstName: 'Jordan',
+      lastName: 'Miller',
+      mobile: '6505553434',
+      email: 'j.miller@example.com',
+    });
+    const fixture = TestBed.createComponent(Details);
+    fixture.detectChanges();
+    const form = fixture.nativeElement as HTMLElement;
+    expect(form.textContent).toContain('On file: Pat');
+    expect(form.textContent).toContain('On file: Lee');
+    expect(form.querySelectorAll('.name-callout').length).toBe(2);
+
+    const firstName = form.querySelector('input[name="firstName"]') as HTMLInputElement;
+    firstName.value = 'pat';
+    firstName.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+    expect(form.textContent).not.toContain('On file: Pat');
+    expect(form.textContent).toContain('On file: Lee');
+    expect(form.querySelectorAll('.name-callout').length).toBe(1);
+    expect((form.querySelector('input[name="mobile"]') as HTMLInputElement).disabled).toBe(true);
+    expect((form.querySelector('input[name="email"]') as HTMLInputElement).disabled).toBe(true);
+  });
+
   it('should format the mobile number while typing', () => {
     const fixture = TestBed.createComponent(Details);
     fixture.detectChanges();
