@@ -19,13 +19,15 @@ describe('Details', () => {
     form.dispatchEvent(new Event('submit'));
     fixture.detectChanges();
 
+    const names = [...form.querySelectorAll('input')].map((input) => input.name);
+    expect(names).toEqual(['firstName', 'lastName', 'email', 'mobile']);
     const text = (fixture.nativeElement as HTMLElement).textContent ?? '';
     expect(text).toContain('First name is required.');
     expect(text).toContain('Enter a 10-digit mobile number.');
     expect(TestBed.inject(CheckInService).guest()).toBeNull();
   });
 
-  it('should prefill a field when it is focused', () => {
+  it('should leave a field empty when it is focused', () => {
     const fixture = TestBed.createComponent(Details);
     fixture.detectChanges();
     const firstName = fixture.nativeElement.querySelector(
@@ -33,7 +35,7 @@ describe('Details', () => {
     ) as HTMLInputElement;
     firstName.dispatchEvent(new Event('focus'));
     fixture.detectChanges();
-    expect(firstName.value).toBe('Jordan');
+    expect(firstName.value).toBe('');
   });
 
   it('should format the mobile number while typing', () => {

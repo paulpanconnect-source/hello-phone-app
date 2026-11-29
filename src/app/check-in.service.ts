@@ -52,7 +52,7 @@ export class CheckInService {
   readonly account = signal<OfferChoice>('open');
   readonly share = signal<OfferChoice>('open');
   readonly lookup = signal<CheckInLookup | null>(null);
-  readonly tester = signal<TesterPersona>('new');
+  readonly tester = signal<TesterPersona | null>('new');
 
   async sendCode(guest: CheckInGuest, role: CheckInRole): Promise<void> {
     const saved: CheckInGuest = {

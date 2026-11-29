@@ -75,20 +75,6 @@ export class Details {
     input.setSelectionRange(caret, caret);
   }
 
-  protected prefill(field: 'firstName' | 'lastName' | 'mobile' | 'email'): void {
-    if (this[field]().trim()) {
-      return;
-    }
-    const samples = {
-      firstName: 'Jordan',
-      lastName: 'Miller',
-      mobile: '650-555-3434',
-      email: 'j.miller@example.com',
-    };
-    this[field].set(samples[field]);
-    this.persist();
-  }
-
   protected errors(): { firstName: string; lastName: string; mobile: string; email: string } {
     const mobileDigits = this.mobile().replace(/\D/g, '');
     const email = this.email().trim();

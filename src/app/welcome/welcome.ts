@@ -19,13 +19,28 @@ export class Welcome {
     this.checkIn.tester.set(persona);
   }
 
-  protected startAs(persona: TesterPersona): void {
-    this.choose(persona);
-    this.start();
+  protected start(): void {
+    this.openBlank();
   }
 
-  protected start(): void {
-    this.checkIn.draft.set({ ...TESTER_GUESTS[this.tester()] });
+  protected startTest(): void {
+    const persona = this.tester();
+    if (!persona) {
+      return;
+    }
+    this.checkIn.draft.set({ ...TESTER_GUESTS[persona] });
+    this.checkIn.lookup.set(null);
+    void this.router.navigateByUrl('/check-in');
+  }
+
+  private openBlank(): void {
+    this.checkIn.draft.set({
+      firstName: '',
+      lastName: '',
+      mobile: '',
+      email: '',
+    });
+    this.checkIn.lookup.set(null);
     void this.router.navigateByUrl('/check-in');
   }
 }

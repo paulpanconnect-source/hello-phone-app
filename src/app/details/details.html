@@ -29,8 +29,6 @@
         name="firstName"
         autocomplete="off"
         [value]="firstName()"
-        (focus)="prefill('firstName')"
-        (click)="prefill('firstName')"
         (input)="update('firstName', $any($event.target).value)"
       />
       @if (submitted() && errors().firstName) {
@@ -45,8 +43,6 @@
         name="lastName"
         autocomplete="off"
         [value]="lastName()"
-        (focus)="prefill('lastName')"
-        (click)="prefill('lastName')"
         (input)="update('lastName', $any($event.target).value)"
       />
       @if (submitted() && errors().lastName) {
@@ -59,24 +55,6 @@
     }
 
     <label class="field">
-      Mobile number
-      <input
-        type="tel"
-        name="mobile"
-        inputmode="tel"
-        autocomplete="off"
-        [value]="mobile()"
-        [disabled]="identityLocked()"
-        (focus)="prefill('mobile')"
-        (click)="prefill('mobile')"
-        (input)="onMobile($event)"
-      />
-      @if (submitted() && errors().mobile) {
-        <span class="error">{{ errors().mobile }}</span>
-      }
-    </label>
-
-    <label class="field">
       Email address
       <input
         type="email"
@@ -85,12 +63,26 @@
         autocomplete="off"
         [disabled]="identityLocked()"
         [value]="email()"
-        (focus)="prefill('email')"
-        (click)="prefill('email')"
         (input)="update('email', $any($event.target).value)"
       />
       @if (submitted() && errors().email) {
         <span class="error">{{ errors().email }}</span>
+      }
+    </label>
+
+    <label class="field">
+      Mobile number
+      <input
+        type="tel"
+        name="mobile"
+        inputmode="tel"
+        autocomplete="off"
+        [value]="mobile()"
+        [disabled]="identityLocked()"
+        (input)="onMobile($event)"
+      />
+      @if (submitted() && errors().mobile) {
+        <span class="error">{{ errors().mobile }}</span>
       }
     </label>
 

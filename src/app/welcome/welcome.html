@@ -3,24 +3,35 @@
   <h1>Welcome to ABC Chevrolet</h1>
   <div class="actions">
     <button type="button" class="primary" (click)="start()">Start Check-in</button>
+    <p class="mode-caption">Live flow — sends real SMS code</p>
   </div>
   <div class="tester">
-    <p class="tester-label">For Tester</p>
-    <div class="actions pair tester-choice">
+    <p class="tester-label">FOR TESTERS</p>
+    <div class="actions pair tester-choice" role="radiogroup" aria-label="Tester scenario">
       <button
         type="button"
-        [class.selected]="tester() === 'new'"
-        (click)="startAs('new')"
+        role="radio"
+        [attr.aria-checked]="tester() === 'new'"
+        (click)="choose('new')"
       >
-        New customer
+        <span>New customer</span>
+        <span class="radio" [class.on]="tester() === 'new'" aria-hidden="true"></span>
       </button>
       <button
         type="button"
-        [class.selected]="tester() === 'existing'"
-        (click)="startAs('existing')"
+        role="radio"
+        [attr.aria-checked]="tester() === 'existing'"
+        (click)="choose('existing')"
       >
-        Existing customer
+        <span>Existing customer</span>
+        <span class="radio" [class.on]="tester() === 'existing'" aria-hidden="true"></span>
       </button>
+    </div>
+    <div class="actions tester-launch">
+      <button type="button" class="secondary" (click)="startTest()">
+        Start test check-in
+      </button>
+      <p class="mode-caption">Ask developer for test code</p>
     </div>
   </div>
 </main>
