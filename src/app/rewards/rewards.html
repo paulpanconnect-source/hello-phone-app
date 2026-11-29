@@ -6,7 +6,7 @@
   } @else if (newVisitor()) {
     <h1>New here? Claim 3,000 bonus points</h1>
     <p class="prompt">
-      No profile found yet. Join GM Rewards in seconds to get your welcome bonus plus rewards on today’s visit.
+      Join GM Rewards in seconds to earn bonus points today.
     </p>
   } @else {
     <h1>Welcome {{ guest()?.firstName }} {{ guest()?.lastName }} for first time visit.</h1>
@@ -34,7 +34,7 @@
         </p>
         @if (alreadyCustomer()) {
           <p class="split-line">
-            <span>Current points balance</span>
+            <span>Your available points:</span>
             <span>{{ firebaseBalance() }} points</span>
           </p>
         } @else {
@@ -54,8 +54,10 @@
       aria-labelledby="gm-share"
     >
       @if (share() === 'accepted') {
-        <p class="confirm" id="gm-share">
-          Shared with ABC Chevrolet Motors. +1,500 points.
+        <p class="confirm" id="gm-share">Shared with ABC Chevrolet Motors.</p>
+        <p class="split-line">
+          <span>Points Earned:</span>
+          <span>1,500 points</span>
         </p>
       } @else if (share() === 'declined') {
         <p class="confirm" id="gm-share">Not shared with ABC Chevrolet Motors.</p>

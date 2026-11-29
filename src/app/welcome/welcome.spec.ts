@@ -1,9 +1,18 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
+import type { ConfirmationResult } from 'firebase/auth';
 import { routes } from '../app.routes';
-import { CheckInService } from '../check-in.service';
+import { CheckInGuest, CheckInService } from '../check-in.service';
 import { Details } from '../details/details';
+import { ShowroomService } from '../showroom.service';
 import { Welcome } from './welcome';
+
+const PREVIOUS_GUEST: CheckInGuest = {
+  firstName: 'Pat',
+  lastName: 'Lee',
+  mobile: '6505551111',
+  email: 'pat.lee@example.com',
+};
 
 describe('Welcome', () => {
   beforeEach(async () => {
@@ -124,4 +133,72 @@ describe('Welcome', () => {
       'j.miller@example.com',
     );
   });
+
+  it('should clear the previous visitor when starting a live check-in', async () => {
+    const checkIn = seedPreviousVisit();
+    const fixture = TestBed.createComponent(Welcome);
+    fixture.detectChanges();
+    button(fixture.nativeElement as HTMLElement, 'Start Check-in').click();
+    await fixture.whenStable();
+
+    expectFreshSession(checkIn, {
+      firstName: '',
+      lastName: '',
+      mobile: '',
+      email: '',
+    });
+    const details = TestBed.createComponent(Details);
+    details.detectChanges();
+    const form = details.nativeElement as HTMLElement;
+    expect(form.textContent).toContain('Check yourself in');
+    expect(button(form, 'Check-in').getAttribute('aria-selected')).toBe('true');
+    expect(button(form, 'Dealer Staff').getAttribute('aria-selected')).toBe('false');
+  });
+
+  it('should clear the previous visitor when starting a test check-in', async () => {
+    const checkIn = seedPreviousVisit();
+    const fixture = TestBed.createComponent(Welcome);
+    fixture.detectChanges();
+    button(fixture.nativeElement as HTMLElement, 'Start test check-in').click();
+    await fixture.whenStable();
+
+    expectFreshSession(checkIn, {
+      firstName: 'Jane',
+      lastName: 'Doe',
+      mobile: '650-555-0000',
+      email: 'j.doe@example.com',
+    });
+    const details = TestBed.createComponent(Details);
+    details.detectChanges();
+    const form = details.nativeElement as HTMLElement;
+    expect(form.textContent).toContain('Check yourself in');
+    expect(button(form, 'Dealer Staff').getAttribute('aria-selected')).toBe('false');
+  });
 });
+
+function seedPreviousVisit(): CheckInService {
+  const checkIn = TestBed.inject(CheckInService);
+  checkIn.role.set('staff');
+  checkIn.guest.set(PREVIOUS_GUEST);
+  checkIn.draft.set(PREVIOUS_GUEST);
+  checkIn.confirmation.set({
+    verificationId: 'prior-session',
+    confirm: async () => ({}) as never,
+  } as ConfirmationResult);
+  checkIn.account.set('accepted');
+  checkIn.share.set('declined');
+  checkIn.lookup.set({ status: 'matched', rewardPoints: 400 });
+  TestBed.inject(ShowroomService).award(400);
+  return checkIn;
+}
+
+function expectFreshSession(checkIn: CheckInService, draft: CheckInGuest): void {
+  expect(checkIn.guest()).toBeNull();
+  expect(checkIn.confirmation()).toBeNull();
+  expect(checkIn.role()).toBe('customer');
+  expect(checkIn.account()).toBe('open');
+  expect(checkIn.share()).toBe('open');
+  expect(checkIn.lookup()).toBeNull();
+  expect(checkIn.draft()).toEqual(draft);
+  expect(TestBed.inject(ShowroomService).balance()).toBe(0);
+}

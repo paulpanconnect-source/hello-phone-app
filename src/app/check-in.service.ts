@@ -54,6 +54,17 @@ export class CheckInService {
   readonly lookup = signal<CheckInLookup | null>(null);
   readonly tester = signal<TesterPersona | null>('new');
 
+  beginSession(draft: CheckInGuest = EMPTY_GUEST): void {
+    this.draft.set({ ...draft });
+    this.guest.set(null);
+    this.confirmation.set(null);
+    this.role.set('customer');
+    this.account.set('open');
+    this.share.set('open');
+    this.lookup.set(null);
+    this.showroom.resetVisit();
+  }
+
   async sendCode(guest: CheckInGuest, role: CheckInRole): Promise<void> {
     const saved: CheckInGuest = {
       firstName: guest.firstName.trim(),

@@ -50,9 +50,14 @@ describe('Rewards', () => {
     unlocked.click();
     fixture.detectChanges();
     expect(compiled.textContent).toContain('Your GM Rewards profile is ready');
-    expect(compiled.textContent).toContain(
+    expect(compiled.textContent).toContain('Shared with ABC Chevrolet Motors.');
+    expect(compiled.textContent).not.toContain(
       'Shared with ABC Chevrolet Motors. +1,500 points.',
     );
+    const shareSection = compiled.querySelector('[aria-labelledby="gm-share"]');
+    const sharePoints = shareSection?.querySelector('.split-line');
+    expect(sharePoints?.textContent).toContain('Points Earned:');
+    expect(sharePoints?.textContent).toContain('1,500 points');
     expect(compiled.textContent).toContain('checked in!');
     expect(compiled.textContent).toContain('points · 3,000 pts');
     expect(compiled.textContent).toContain('Let us continue to serve you');
@@ -91,7 +96,7 @@ describe('Rewards', () => {
 
     expect(compiled.textContent).toContain('Welcome back, Jordan Miller.');
     expect(compiled.textContent).toContain('Already a GM Rewards customer.');
-    expect(compiled.textContent).toContain('Current points balance');
+    expect(compiled.textContent).toContain('Your available points:');
     expect(compiled.textContent).toContain('5,500 points');
     expect(compiled.textContent).toContain('Today’s visit earns:');
     expect(compiled.textContent).toContain('+1,500 points');
@@ -104,6 +109,12 @@ describe('Rewards', () => {
     expect(share.disabled).toBe(false);
     share.click();
     fixture.detectChanges();
+    expect(compiled.textContent).toContain('Shared with ABC Chevrolet Motors.');
+    const sharePoints = compiled
+      .querySelector('[aria-labelledby="gm-share"]')
+      ?.querySelector('.split-line');
+    expect(sharePoints?.textContent).toContain('Points Earned:');
+    expect(sharePoints?.textContent).toContain('1,500 points');
     expect(compiled.textContent).toContain('points · 7,000 pts');
   });
 
@@ -121,7 +132,9 @@ describe('Rewards', () => {
     const compiled = fixture.nativeElement as HTMLElement;
 
     expect(compiled.textContent).toContain('New here? Claim 3,000 bonus points');
-    expect(compiled.textContent).toContain('No profile found yet.');
+    expect(compiled.textContent).toContain(
+      'Join GM Rewards in seconds to earn bonus points today.',
+    );
     expect(compiled.textContent).toContain('Create your GM account, earn 1,500 points.');
     expect(compiled.textContent).toContain('Today’s visit earns:');
     expect(compiled.textContent).toContain('+1,500 points');

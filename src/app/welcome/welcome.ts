@@ -28,19 +28,12 @@ export class Welcome {
     if (!persona) {
       return;
     }
-    this.checkIn.draft.set({ ...TESTER_GUESTS[persona] });
-    this.checkIn.lookup.set(null);
+    this.checkIn.beginSession({ ...TESTER_GUESTS[persona] });
     void this.router.navigateByUrl('/check-in');
   }
 
   private openBlank(): void {
-    this.checkIn.draft.set({
-      firstName: '',
-      lastName: '',
-      mobile: '',
-      email: '',
-    });
-    this.checkIn.lookup.set(null);
+    this.checkIn.beginSession();
     void this.router.navigateByUrl('/check-in');
   }
 }
