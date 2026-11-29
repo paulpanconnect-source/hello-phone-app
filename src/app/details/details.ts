@@ -1,7 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { BrandHeader } from '../brand-header/brand-header';
-import { CheckInRole, CheckInService } from '../check-in.service';
+import { CheckInRole, CheckInService, TESTER_GUESTS } from '../check-in.service';
 
 @Component({
   selector: 'app-details',
@@ -23,6 +23,14 @@ export class Details {
   protected readonly submitted = signal(false);
   protected readonly submitting = signal(false);
   protected readonly sendError = signal('');
+  private readonly testerNameTipVisible =
+    this.checkIn.tester() === 'existing' &&
+    sameName(this.initial.firstName, TESTER_GUESTS.existing.firstName) &&
+    sameName(this.initial.lastName, TESTER_GUESTS.existing.lastName);
+
+  protected testerNameTip(): boolean {
+    return this.testerNameTipVisible && !this.identityLocked();
+  }
 
   protected identityLocked(): boolean {
     return this.checkIn.lookup()?.status === 'partial';
@@ -136,6 +144,10 @@ export class Details {
     });
     this.checkIn.role.set(this.role());
   }
+}
+
+function sameName(typed: string, recorded: string): boolean {
+  return typed.trim().toLowerCase() === recorded.trim().toLowerCase();
 }
 
 function formatMobile(value: string): string {

@@ -127,7 +127,7 @@ describe('Welcome', () => {
       'Miller',
     );
     expect((form.querySelector('input[name="mobile"]') as HTMLInputElement).value).toBe(
-      '650-555-3434',
+      '650-555-1111',
     );
     expect((form.querySelector('input[name="email"]') as HTMLInputElement).value).toBe(
       'j.miller@example.com',

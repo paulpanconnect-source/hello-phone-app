@@ -48,21 +48,29 @@ describe('Results', () => {
     fixture.detectChanges();
     expect(first.classList.contains('selected')).toBe(true);
     expect(currentView(first)).toBe('Photo');
+    expect(first.querySelector('.vehicle-arrow.right')?.getAttribute('aria-label')).toBe(
+      'Next view',
+    );
     expect(first.querySelector('.vehicle-facts')?.getAttribute('aria-hidden')).toBe('true');
 
+    (first.querySelector('.vehicle-arrow.right') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    expect(first.classList.contains('selected')).toBe(true);
+    expect(currentView(first)).toBe('Details');
+    expect(first.textContent).toContain('More details');
+    expect(first.querySelector('.vehicle-arrow.left')).toBeTruthy();
+    expect(first.querySelector('.vehicle-arrow.right')).toBeTruthy();
+    expect(first.textContent).toContain('Stock');
+
     const stage = first.querySelector('.vehicle-stage') as HTMLElement;
-    swipe(stage, 180, 40);
-    first.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    (first.querySelector('.vehicle-arrow.right') as HTMLButtonElement).click();
     fixture.detectChanges();
 
     expect(first.classList.contains('selected')).toBe(true);
-    expect(currentView(first)).toBe('Details');
-    expect(first.querySelector('.vehicle-facts')?.getAttribute('aria-hidden')).toBeNull();
-    expect(first.textContent).toContain('Stock');
-
-    swipe(stage, 180, 40);
-    fixture.detectChanges();
     expect(currentView(first)).toBe('Incentives');
+    expect(first.textContent).toContain('Incentives');
+    expect(first.querySelector('.vehicle-arrow.left')).toBeTruthy();
+    expect(first.querySelector('.vehicle-arrow.right')).toBeNull();
     expect(first.textContent).toContain('Price incentive');
     expect(first.textContent).toContain('$1,500');
     expect(first.textContent).toContain('Cash coupon');

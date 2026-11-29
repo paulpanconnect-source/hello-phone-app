@@ -23,7 +23,7 @@ export const TESTER_GUESTS: Record<TesterPersona, CheckInGuest> = {
   existing: {
     firstName: 'Jordan',
     lastName: 'Miller',
-    mobile: '650-555-3434',
+    mobile: '650-555-1111',
     email: 'j.miller@example.com',
   },
 };

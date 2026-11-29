@@ -22,6 +22,7 @@
   </div>
 
   <form class="form" (submit)="submit($event)">
+    <div class="name-pair">
     <label class="field">
       First name
       <span class="name-anchor">
@@ -41,6 +42,10 @@
       }
     </label>
 
+    @if (testerNameTip()) {
+      <p class="tester-name-tip">Tester tips: try add typo to the names</p>
+    }
+
     <label class="field">
       Last name
       <span class="name-anchor">
@@ -59,6 +64,7 @@
         <span class="error">{{ errors().lastName }}</span>
       }
     </label>
+    </div>
 
     <label class="field">
       Email address

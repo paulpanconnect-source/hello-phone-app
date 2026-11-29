@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { routes } from '../app.routes';
-import { CheckInService } from '../check-in.service';
+import { CheckInService, TESTER_GUESTS } from '../check-in.service';
 import { Details } from './details';
 
 describe('Details', () => {
@@ -67,6 +67,26 @@ describe('Details', () => {
     expect(form.querySelectorAll('.name-callout').length).toBe(1);
     expect((form.querySelector('input[name="mobile"]') as HTMLInputElement).disabled).toBe(true);
     expect((form.querySelector('input[name="email"]') as HTMLInputElement).disabled).toBe(true);
+  });
+
+  it('should point a tester tip at both names on the first existing-customer form', () => {
+    const checkIn = TestBed.inject(CheckInService);
+    checkIn.tester.set('existing');
+    checkIn.draft.set({ ...TESTER_GUESTS.existing });
+    const fixture = TestBed.createComponent(Details);
+    fixture.detectChanges();
+    const form = fixture.nativeElement as HTMLElement;
+    const tip = form.querySelector('.tester-name-tip');
+    expect(tip?.textContent).toBe('Tester tips: try add typo to the names');
+    expect(form.querySelectorAll('.name-callout').length).toBe(0);
+
+    checkIn.lookup.set({
+      status: 'partial',
+      firstNameOnRecord: 'Pat',
+      lastNameOnRecord: 'Lee',
+    });
+    fixture.detectChanges();
+    expect(form.querySelector('.tester-name-tip')).toBeNull();
   });
 
   it('should format the mobile number while typing', () => {

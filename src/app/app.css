@@ -323,12 +323,12 @@ button:active {
 .name-callout {
   position: absolute;
   z-index: 2;
-  left: 0.75rem;
+  left: 1.6rem;
   bottom: calc(100% + 0.2rem);
-  max-width: calc(100% - 1.5rem);
+  max-width: calc(100% - 2.2rem);
   padding: 0.28rem 0.55rem;
   border-radius: 0.55rem;
-  background: #d4b483;
+  background: #f6e6c8;
   color: #1c1916;
   font-size: 0.78rem;
   font-weight: 700;
@@ -342,7 +342,57 @@ button:active {
   left: 0.7rem;
   top: 100%;
   border: 0.32rem solid transparent;
-  border-top-color: #d4b483;
+  border-top-color: #f6e6c8;
+}
+
+.name-pair {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.screen.form-fit .name-pair {
+  gap: 0.4rem;
+}
+
+.tester-name-tip {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  top: 50%;
+  width: max-content;
+  max-width: calc(100% - 1.5rem);
+  margin: 0;
+  padding: 0.28rem 0.55rem;
+  border-radius: 0.55rem;
+  background: #f6e6c8;
+  color: #1c1916;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+.tester-name-tip::before,
+.tester-name-tip::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  margin-left: -0.32rem;
+  border: 0.32rem solid transparent;
+}
+
+.tester-name-tip::before {
+  bottom: 100%;
+  border-bottom-color: #f6e6c8;
+}
+
+.tester-name-tip::after {
+  top: 100%;
+  border-top-color: #f6e6c8;
 }
 
 .profile-found {
@@ -497,9 +547,10 @@ button:disabled {
 }
 
 .vehicle-stage {
+  position: relative;
   overflow: hidden;
   width: 100%;
-  height: 11.75rem;
+  height: 12.75rem;
   touch-action: pan-y;
   user-select: none;
 }
@@ -532,8 +583,56 @@ button:disabled {
 
 .vehicle-facts,
 .vehicle-incentives {
-  gap: 0.45rem;
-  padding: 0.85rem 1.05rem;
+  justify-content: flex-start;
+  gap: 0.35rem;
+  padding: 0.75rem 1.05rem 0.75rem 3.25rem;
+}
+
+.vehicle-facts {
+  padding-right: 3.25rem;
+}
+
+.pane-title {
+  margin: 0 0 0.15rem;
+  color: #d4b483;
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.vehicle-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 2.65rem;
+  min-width: 2.65rem;
+  height: 2.65rem;
+  min-height: 2.65rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(232, 228, 222, 0.92);
+  color: #1c1916;
+  transform: translateY(-50%);
+}
+
+.vehicle-arrow:active {
+  transform: translateY(-50%) scale(0.98);
+}
+
+.vehicle-arrow.right {
+  right: 0.45rem;
+}
+
+.vehicle-arrow.left {
+  left: 0.45rem;
+}
+
+.vehicle-arrow svg {
+  width: 1.45rem;
+  height: 1.45rem;
 }
 
 .vehicle-dots {

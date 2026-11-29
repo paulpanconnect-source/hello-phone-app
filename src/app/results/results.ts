@@ -96,6 +96,9 @@ export class Results {
   }
 
   protected onPointerDown(event: PointerEvent): void {
+    if ((event.target as HTMLElement | null)?.closest('button')) {
+      return;
+    }
     if (event.pointerType === 'mouse' && event.button !== 0) {
       return;
     }
