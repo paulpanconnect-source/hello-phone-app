@@ -8,6 +8,12 @@ import { ShowroomService } from '../showroom.service';
 
 const SWIPE_DISTANCE = 40;
 
+const REWARD_POINTS: Record<string, number> = {
+  Equinox: 5000,
+  Silverado: 7000,
+  Tahoe: 7000,
+};
+
 @Component({
   selector: 'app-results',
   imports: [BrandHeader, RetailStatus],
@@ -51,6 +57,11 @@ export class Results {
     this.dragOffset.set(0);
     this.dragging.set(false);
     this.showroom.selectVehicle(listing.id);
+  }
+
+  protected rewardPoints(listing: VehicleListing): string {
+    const points = REWARD_POINTS[listing.model] ?? 1500;
+    return `${points.toLocaleString('en-US')} points`;
   }
 
   protected detailRows(listing: VehicleListing): { label: string; value: string }[] {

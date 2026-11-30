@@ -38,6 +38,29 @@ describe('Results', () => {
     stage.dispatchEvent(pointer('pointerup', to));
   }
 
+  it('should show GM rewards by model', () => {
+    expect(rewardText('Equinox', 'LT')).toContain('5,000 points');
+    expect(rewardText('Silverado', 'LT')).toContain('7,000 points');
+    expect(rewardText('Tahoe', 'LT')).toContain('7,000 points');
+  });
+
+  function rewardText(model: string, trim: string): string {
+    const showroom = TestBed.inject(ShowroomService);
+    showroom.model.set(model);
+    showroom.trim.set(trim);
+    showroom.selectedId.set('');
+    const fixture = TestBed.createComponent(Results);
+    fixture.detectChanges();
+    const first = (fixture.nativeElement as HTMLElement).querySelector('article') as HTMLElement;
+    first.click();
+    fixture.detectChanges();
+    (first.querySelector('.vehicle-arrow.right') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    (first.querySelector('.vehicle-arrow.right') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    return first.querySelector('.vehicle-incentives')?.textContent ?? '';
+  }
+
   it('should slide a selected vehicle from the photo to incentives and back', () => {
     const fixture = TestBed.createComponent(Results);
     fixture.detectChanges();
@@ -76,7 +99,7 @@ describe('Results', () => {
     expect(first.textContent).toContain('Cash coupon');
     expect(first.textContent).toContain('$500');
     expect(first.textContent).toContain('GM rewards');
-    expect(first.textContent).toContain('1,500 points');
+    expect(first.textContent).toContain('7,000 points');
     expect(TestBed.inject(ShowroomService).selectedId()).toBeTruthy();
 
     swipe(stage, 40, 180);
