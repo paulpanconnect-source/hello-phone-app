@@ -1,7 +1,7 @@
 import { Component, output, signal } from '@angular/core';
 
 export const COVER_UNLOCK_KEY = 'hello-phone-unlocked';
-const COVER_PASSWORD = 'POSSIBLE-yes-999-!@#';
+const COVER_PASSWORD = 'POSSIBLE-99$';
 
 @Component({
   selector: 'app-cover',

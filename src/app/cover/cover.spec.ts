@@ -65,7 +65,7 @@ describe('Cover', () => {
     fixture.detectChanges();
     const root = fixture.nativeElement as HTMLElement;
 
-    enter(root, 'POSSIBLE-yes-999-!@#');
+    enter(root, 'POSSIBLE-99$');
     fixture.detectChanges();
     await TestBed.inject(Router).navigateByUrl('/');
     await fixture.whenStable();
