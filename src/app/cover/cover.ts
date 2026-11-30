@@ -1,12 +1,10 @@
 import { Component, output, signal } from '@angular/core';
-import { BrandHeader } from '../brand-header/brand-header';
 
 export const COVER_UNLOCK_KEY = 'hello-phone-unlocked';
 const COVER_PASSWORD = 'POSSIBLE-yes-999-!@#';
 
 @Component({
   selector: 'app-cover',
-  imports: [BrandHeader],
   styleUrls: ['../host.css', '../app.css'],
   templateUrl: './cover.html',
 })

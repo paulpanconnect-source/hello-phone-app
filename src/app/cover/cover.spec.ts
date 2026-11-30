@@ -54,6 +54,8 @@ describe('Cover', () => {
     fixture.detectChanges();
 
     expect(root.textContent).toContain("That password didn't match.");
+    expect(root.textContent).not.toContain('ABC Chevrolet Motors');
+    expect(root.querySelector('.mark')).toBeNull();
     expect(root.textContent).not.toContain('Start Check-in');
     expect(sessionStorage.getItem(COVER_UNLOCK_KEY)).toBeNull();
   });
