@@ -103,8 +103,8 @@ h1 {
   padding: 0.55rem 0.7rem;
   border: 0;
   font-size: 0.95rem;
-  background: rgba(212, 180, 131, 0.55);
-  color: rgba(26, 22, 18, 0.82);
+  background: #d4b483;
+  color: #1a1612;
 }
 
 .mode-caption {
