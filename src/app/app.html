@@ -1,1 +1,5 @@
-<router-outlet />
+@if (unlocked()) {
+  <router-outlet />
+} @else {
+  <app-cover (accepted)="unlock()" />
+}

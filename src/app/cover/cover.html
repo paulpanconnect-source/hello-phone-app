@@ -1,0 +1,26 @@
+<main class="screen">
+  <app-brand-header />
+  <h1>Enter to continue</h1>
+  <form class="form" (submit)="submit($event)">
+    <div class="field">
+      <label for="cover-password">Password</label>
+      <div class="password-field">
+        <input
+          id="cover-password"
+          [type]="revealed() ? 'text' : 'password'"
+          name="password"
+          autocomplete="current-password"
+          [value]="password()"
+          (input)="update($any($event.target).value)"
+        />
+        <button type="button" class="password-toggle" (click)="toggle()">
+          {{ revealed() ? 'Hide' : 'Show' }}
+        </button>
+      </div>
+    </div>
+    @if (error()) {
+      <p class="error">{{ error() }}</p>
+    }
+    <button type="submit" class="primary">Enter</button>
+  </form>
+</main>

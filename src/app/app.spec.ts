@@ -2,9 +2,11 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { App } from './app';
 import { routes } from './app.routes';
+import { COVER_UNLOCK_KEY } from './cover/cover';
 
 describe('App', () => {
   beforeEach(async () => {
+    sessionStorage.setItem(COVER_UNLOCK_KEY, '1');
     await TestBed.configureTestingModule({
       imports: [App],
       providers: [provideRouter(routes)],
